@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebLocal Pro — Más Clientes Para Tu Negocio</title>
+<style>
+  :root {
+    --neon: #00d4ff;
+    --neon-glow: #00d4ff88;
+    --neon-dim: #00d4ff22;
+    --bg: #050810;
+    --bg2: #090e1a;
+    --bg3: #0d1525;
+    --text: #f0f4ff;
+    --text2: #8b9ab8;
+    --card: #0f1830;
+    --border: #1a2a45;
+    --green: #00ff9d;
+    --green-glow: #00ff9d55;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(5,8,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.5px; }
+  .logo span { color: var(--neon); }
+  .nav-cta {
+    background: var(--neon); color: #000; font-weight: 700;
+    padding: 0.55rem 1.3rem; border-radius: 8px; font-size: 0.85rem;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .nav-cta:hover { box-shadow: 0 0 18px var(--neon-glow); transform: scale(1.04); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 7rem 1.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, #00d4ff0f 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--neon-dim); border: 1px solid var(--neon-glow);
+    color: var(--neon); font-size: 0.8rem; font-weight: 600;
+    padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.8rem;
+    letter-spacing: 0.5px;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; animation: blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -1.5px;
+    max-width: 800px; margin-bottom: 1.5rem;
+  }
+  h1 .accent { color: var(--neon); }
+  h1 .strike { text-decoration: line-through; color: var(--text2); }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--text2); max-width: 560px; line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--neon); color: #000; font-weight: 800;
+    padding: 1rem 2rem; border-radius: 10px; font-size: 1rem;
+    transition: all 0.25s; display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 0 24px var(--neon-glow);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 40px var(--neon-glow); }
+  .btn-secondary {
+    background: transparent; color: var(--text); font-weight: 700;
+    padding: 1rem 2rem; border-radius: 10px; font-size: 1rem;
+    border: 1px solid var(--border); transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--neon); color: var(--neon); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem; flex-wrap: wrap; justify-content: center;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 1.8rem; font-weight: 800; color: var(--neon); }
+  .hero-stat .lbl { font-size: 0.78rem; color: var(--text2); margin-top: 2px; }
+  .urgency-strip {
+    background: linear-gradient(90deg, #ff4d0011, #ff4d0033, #ff4d0011);
+    border: 1px solid #ff4d0044;
+    color: #ff6b4a; font-size: 0.8rem; font-weight: 600;
+    padding: 0.5rem 1.5rem; border-radius: 8px; margin-top: 2rem;
+    letter-spacing: 0.3px;
+  }
+  .urgency-strip span { color: #ff2200; font-weight: 800; }
+
+  /* SECTION BASE */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; color: var(--neon); font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800; line-height: 1.15; letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--text2); font-size: 1.05rem; line-height: 1.7; max-width: 560px; }
+
+  /* SOCIAL PROOF BAR */
+  #social-proof { padding: 2.5rem 1.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg2); }
+  .proof-grid {
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+  .proof-item { text-align: center; }
+  .proof-item .big { font-size: 2rem; font-weight: 800; color: var(--neon); }
+  .proof-item .small { font-size: 0.78rem; color: var(--text2); }
+  .proof-divider { width: 1px; height: 40px; background: var(--border); }
+
+  /* PROBLEMA */
+  #problema { background: var(--bg2); }
+  .problema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .pain-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .pain-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1rem 1.2rem; border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+  .pain-item:hover { border-color: #ff4d0066; }
+  .pain-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .pain-text strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 3px; }
+  .pain-text span { font-size: 0.85rem; color: var(--text2); }
+  .solution-box {
+    background: var(--card); border: 1px solid var(--neon-glow);
+    border-radius: 16px; padding: 2rem;
+    box-shadow: 0 0 40px var(--neon-dim);
+  }
+  .solution-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; }
+  .solution-box h3 span { color: var(--neon); }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .check-list li { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--text2); }
+  .check-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+  /* BENEFICIOS */
+  #beneficios { background: var(--bg); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+  .benefit-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem 1.5rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .benefit-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .benefit-card:hover { border-color: var(--neon-glow); transform: translateY(-4px); }
+  .benefit-card:hover::before { transform: scaleX(1); }
+  .benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .benefit-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .benefit-card p { font-size: 0.88rem; color: var(--text2); line-height: 1.6; }
+
+  /* DEMO VISUAL */
+  #demo { background: var(--bg2); }
+  .demo-mockup {
+    margin-top: 3rem; background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden; max-width: 800px; margin-left: auto; margin-right: auto;
+    box-shadow: 0 0 60px var(--neon-dim);
+  }
+  .mockup-bar {
+    background: var(--bg3); padding: 0.8rem 1.2rem;
+    display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .d-red { background: #ff5f57; }
+  .d-yellow { background: #febc2e; }
+  .d-green { background: #28c840; }
+  .url-bar {
+    flex: 1; background: var(--bg); border-radius: 6px;
+    padding: 0.25rem 0.8rem; font-size: 0.75rem; color: var(--text2);
+    margin-left: 0.5rem;
+  }
+  .mockup-content { padding: 2rem; }
+  .mockup-hero-sim {
+    background: linear-gradient(135deg, #0a0f1e 0%, #0f1730 100%);
+    border-radius: 12px; padding: 3rem 2rem; text-align: center;
+    border: 1px solid var(--neon-dim); margin-bottom: 1.5rem;
+  }
+  .mockup-hero-sim h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .mockup-hero-sim h3 em { color: var(--neon); font-style: normal; }
+  .mockup-hero-sim p { color: var(--text2); font-size: 0.85rem; margin-bottom: 1.2rem; }
+  .mockup-btn { background: var(--neon); color: #000; font-weight: 700; padding: 0.6rem 1.4rem; border-radius: 8px; font-size: 0.85rem; display: inline-block; }
+  .mockup-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+  .mock-card { background: var(--bg3); border-radius: 8px; padding: 0.8rem; border: 1px solid var(--border); }
+  .mock-card .mc-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .mock-card .mc-title { font-size: 0.75rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .mock-card .mc-text { font-size: 0.68rem; color: var(--text2); }
+
+  /* CÓMO FUNCIONA */
+  #como { background: var(--bg); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-top: 3rem; position: relative; }
+  .step {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem 1.5rem; text-align: center; position: relative;
+    transition: all 0.3s;
+  }
+  .step:first-child { border-radius: 14px 0 0 14px; }
+  .step:last-child { border-radius: 0 14px 14px 0; }
+  .step:hover { background: #111d35; border-color: var(--neon-glow); }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--neon-dim); border: 2px solid var(--neon);
+    color: var(--neon); font-size: 1.2rem; font-weight: 800;
+    margin: 0 auto 1rem;
+  }
+  .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+  .step-arrow {
+    position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+    z-index: 2; background: var(--bg); color: var(--neon); font-size: 1.2rem;
+  }
+
+  /* TESTIMONIOS */
+  #testimonios { background: var(--bg2); }
+  .testimonios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+  .testimony {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .testimony:hover { border-color: var(--neon-glow); box-shadow: 0 0 20px var(--neon-dim); }
+  .stars { color: #ffc107; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .testimony p { font-size: 0.92rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+  .testimony p strong { color: var(--neon); font-style: normal; font-weight: 600; }
+  .author { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--neon-dim); border: 2px solid var(--neon);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: var(--neon); flex-shrink: 0;
+  }
+  .author-info strong { display: block; font-size: 0.9rem; font-weight: 700; }
+  .author-info span { font-size: 0.77rem; color: var(--text2); }
+
+  /* URGENCIA */
+  #urgencia {
+    background: linear-gradient(135deg, #0a0e1a, #060a14);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 4rem 1.5rem; text-align: center;
+  }
+  .urgencia-box {
+    max-width: 700px; margin: 0 auto;
+    background: #0d1525; border: 1px solid #ff4d0044;
+    border-radius: 18px; padding: 2.5rem 2rem;
+    box-shadow: 0 0 60px #ff4d0011;
+  }
+  .urgencia-tag { background: #ff4d0022; color: #ff6b4a; border: 1px solid #ff4d0044; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; border-radius: 100px; display: inline-block; margin-bottom: 1.2rem; }
+  #urgencia h2 { font-size: clamp(1.5rem, 3.5vw, 2.3rem); margin-bottom: 0.8rem; }
+  #urgencia p { color: var(--text2); font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
+  .cupos-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap; }
+  .cupo { width: 38px; height: 12px; border-radius: 4px; }
+  .cupo.taken { background: #ff4d00; }
+  .cupo.free { background: var(--neon); }
+  .cupos-label { font-size: 0.8rem; color: var(--text2); margin-bottom: 1.5rem; }
+  .cupos-label span { color: var(--green); font-weight: 700; }
+
+  /* CTA FINAL */
+  #cta-final { padding: 6rem 1.5rem; text-align: center; background: var(--bg); }
+  #cta-final h2 { max-width: 700px; margin: 0 auto 1rem; }
+  #cta-final p { color: var(--text2); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-group { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25d366; color: #fff; font-weight: 800; font-size: 1.15rem;
+    padding: 1.1rem 2.5rem; border-radius: 12px;
+    box-shadow: 0 0 30px #25d36655; transition: all 0.25s;
+  }
+  .btn-wa:hover { transform: translateY(-4px); box-shadow: 0 0 50px #25d36688; }
+  .wa-icon { width: 26px; height: 26px; fill: white; }
+  .cta-note { font-size: 0.8rem; color: var(--text2); }
+  .guarantee {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--neon-dim); border: 1px solid var(--neon-glow);
+    color: var(--neon); font-size: 0.8rem; font-weight: 600;
+    padding: 0.5rem 1.2rem; border-radius: 100px; margin-top: 0.5rem;
+  }
+
+  /* FOOTER */
+  footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center; }
+  footer p { color: var(--text2); font-size: 0.82rem; }
+  footer span { color: var(--neon); }
+
+  /* FLOATING WA */
+  .float-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    display: flex; align-items: center; gap: 10px;
+    background: #25d366; color: #fff; font-weight: 700; font-size: 0.88rem;
+    padding: 0.75rem 1.3rem; border-radius: 100px;
+    box-shadow: 0 4px 24px #25d36655;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .float-wa:hover { box-shadow: 0 8px 40px #25d36688; transform: scale(1.06); }
+  .float-wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+  @media (max-width: 600px) { .float-wa span { display: none; } .float-wa { padding: 0.85rem; border-radius: 50%; } }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-delay-1 { transition-delay: 0.1s; }
+  .fade-in-delay-2 { transition-delay: 0.2s; }
+  .fade-in-delay-3 { transition-delay: 0.3s; }
+  .fade-in-delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .problema-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .step:first-child { border-radius: 14px 14px 0 0; }
+    .step:last-child { border-radius: 0 0 14px 14px; }
+    .step-arrow { display: none; }
+    .mockup-cards { grid-template-columns: 1fr 1fr; }
+    .proof-divider { display: none; }
+    nav .nav-cta { font-size: 0.78rem; padding: 0.5rem 1rem; }
+  }
+  @media (max-width: 480px) {
+    h1 { letter-spacing: -0.5px; }
+    .hero-stats { gap: 1.5rem; }
+    .mockup-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Web<span>Local</span>Pro</div>
+  <a href="https://wa.me/56912345678?text=Hola,%20quiero%20más%20clientes%20para%20mi%20negocio" class="nav-cta">Quiero más clientes</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Nuevo · Solo quedan 3 cupos este mes</div>
+  <h1>
+    Tu negocio <span class="strike">invisible</span><br>
+    empieza a <span class="accent">conseguir clientes</span> hoy
+  </h1>
+  <p class="hero-sub">
+    Creamos páginas web que convierten visitas en ventas reales para uñas, barberías, tiendas y cualquier negocio local. Sin complicaciones, en 48 horas.
+  </p>
+  <div class="btn-group">
+    <a href="https://wa.me/56912345678?text=Hola,%20quiero%20más%20clientes%20para%20mi%20negocio" class="btn-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Quiero más clientes
+    </a>
+    <a href="#demo" class="btn-secondary">Ver ejemplo real →</a>
+  </div>
+  <div class="urgency-strip">
+    ⚡ Solo tomamos <span>5 negocios por mes</span> — quedan <span>3 lugares disponibles</span>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">+50</div><div class="lbl">Negocios activos</div></div>
+    <div class="hero-stat"><div class="num">48h</div><div class="lbl">Tiempo de entrega</div></div>
+    <div class="hero-stat"><div class="num">3x</div><div class="lbl">Más consultas</div></div>
+    <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Trabajando por ti</div></div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div id="social-proof">
+  <div class="container">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="big">+50</div>
+        <div class="small">Negocios con más clientes</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="big">+200</div>
+        <div class="small">Páginas entregadas</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="big">97%</div>
+        <div class="small">Clientes satisfechos</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="big">3x</div>
+        <div class="small">Promedio más consultas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA → SOLUCIÓN -->
+<section id="problema">
+  <div class="container">
+    <div class="problema-grid">
+      <div class="fade-in">
+        <div class="section-tag">El problema real</div>
+        <h2>Cada día sin web es dinero que <span style="color:var(--neon)">pierdes</span></h2>
+        <p class="section-sub">Mientras tus competidores tienen presencia online, tus clientes potenciales no te encuentran.</p>
+        <ul class="pain-list">
+          <li class="pain-item">
+            <div class="pain-icon">😩</div>
+            <div class="pain-text">
+              <strong>No tienes clientes constantes</strong>
+              <span>Unos meses bien, otros mal. Sin previsibilidad ni control.</span>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-icon">📱</div>
+            <div class="pain-text">
+              <strong>Dependes solo de Instagram</strong>
+              <span>Si el algoritmo cambia, tu negocio desaparece de un día para otro.</span>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-icon">📉</div>
+            <div class="pain-text">
+              <strong>Pierdes ventas todos los días</strong>
+              <span>Gente buscando exactamente lo que ofreces... pero te encuentran a ti no.</span>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-icon">🔍</div>
+            <div class="pain-text">
+              <strong>No apareces en Google</strong>
+              <span>El 82% de las personas busca negocios locales en Google antes de contactar.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="fade-in fade-in-delay-2">
+        <div class="solution-box">
+          <div class="section-tag">La solución</div>
+          <h3>Una web que trabaja por ti <span>mientras duermes</span></h3>
+          <p style="color:var(--text2);font-size:0.92rem;line-height:1.7;margin-bottom:1.5rem;">No es solo una página bonita. Es una máquina de conseguir clientes, diseñada específicamente para tu tipo de negocio.</p>
+          <ul class="check-list">
+            <li>Apareces en Google cuando te buscan</li>
+            <li>Tus clientes te contactan directamente por WhatsApp</li>
+            <li>Tu negocio se ve profesional y confiable</li>
+            <li>Funciona perfectamente en celulares</li>
+            <li>Muestra tus servicios, precios y testimonios</li>
+            <li>Recibe consultas incluso de madrugada</li>
+            <li>Sin necesidad de saber de tecnología</li>
+          </ul>
+          <a href="https://wa.me/56912345678?text=Hola,%20quiero%20más%20clientes%20para%20mi%20negocio" class="btn-primary" style="margin-top:1.5rem;display:inline-flex;justify-content:center;">Quiero esto para mi negocio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Beneficios reales</div>
+    <h2>Lo que ganas con tu nueva web</h2>
+    <p class="section-sub" style="margin:0 auto;">Sin tecnicismos. Solo resultados concretos para tu negocio.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">🧲</div>
+        <h3>Más clientes automáticamente</h3>
+        <p>Tu web atrae personas que YA están buscando lo que ofreces. No tienes que perseguir a nadie.</p>
+      </div>
+      <div class="benefit-card fade-in fade-in-delay-1">
+        <div class="benefit-icon">💼</div>
+        <h3>Imagen profesional instantánea</h3>
+        <p>El 75% de los clientes juzga la credibilidad por tu presencia online. Proyecta confianza desde el primer segundo.</p>
+      </div>
+      <div class="benefit-card fade-in fade-in-delay-2">
+        <div class="benefit-icon">🕐</div>
+        <h3>Disponible 24/7, los 365 días</h3>
+        <p>Mientras tú descansas, tu web trabaja. Los clientes pueden agendar o consultar a cualquier hora.</p>
+      </div>
+      <div class="benefit-card fade-in fade-in-delay-3">
+        <div class="benefit-icon">📱</div>
+        <h3>Perfecto en cualquier celular</h3>
+        <p>El 90% de búsquedas locales son desde el teléfono. Tu web se ve impecable en toda pantalla.</p>
+      </div>
+      <div class="benefit-card fade-in fade-in-delay-1">
+        <div class="benefit-icon">📍</div>
+        <h3>Apareces en Google Maps</h3>
+        <p>Integración con Google para que te encuentren cuando digan "negocio cerca de mí".</p>
+      </div>
+      <div class="benefit-card fade-in fade-in-delay-2">
+        <div class="benefit-icon">⚡</div>
+        <h3>Lista en 48 horas</h3>
+        <p>Sin meses de espera ni procesos complicados. En dos días tu negocio está online y funcionando.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Así se vería tu negocio</div>
+    <h2>Tu web, lista para vender</h2>
+    <p class="section-sub" style="margin:0 auto;">Esto es lo que tus clientes verían al buscarte. Profesional, impactante y orientado a la venta.</p>
+    <div class="demo-mockup fade-in">
+      <div class="mockup-bar">
+        <div class="dot d-red"></div>
+        <div class="dot d-yellow"></div>
+        <div class="dot d-green"></div>
+        <div class="url-bar">tunegocio.cl — Tu negocio en línea</div>
+      </div>
+      <div class="mockup-content">
+        <div class="mockup-hero-sim">
+          <p style="color:var(--neon);font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;">✦ Agenda online disponible</p>
+          <h3>El mejor servicio<br><em>de tu ciudad, en tu pantalla</em></h3>
+          <p>Reserva en segundos · Atención profesional · Resultados reales</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <div class="mockup-btn">Reservar ahora →</div>
+            <div class="mockup-btn" style="background:transparent;border:1px solid var(--neon-glow);color:var(--neon);">Ver servicios</div>
+          </div>
+        </div>
+        <div class="mockup-cards">
+          <div class="mock-card">
+            <div class="mc-icon">💅</div>
+            <div class="mc-title">Servicios premium</div>
+            <div class="mc-text">Todos tus servicios con precios y fotos reales</div>
+          </div>
+          <div class="mock-card">
+            <div class="mc-icon">⭐</div>
+            <div class="mc-title">Opiniones reales</div>
+            <div class="mc-text">Testimonios de clientes que generan confianza</div>
+          </div>
+          <div class="mock-card">
+            <div class="mc-icon">📍</div>
+            <div class="mc-title">Cómo llegar</div>
+            <div class="mc-text">Mapa integrado y horarios de atención claros</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Proceso simple</div>
+    <h2>Tan fácil como 1, 2, 3</h2>
+    <p class="section-sub" style="margin:0 auto;">Sin reuniones eternas, sin tecnicismos, sin dolores de cabeza. Tú te enfocas en tu negocio, nosotros hacemos todo.</p>
+    <div class="steps-grid fade-in">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Nos escribes</h3>
+        <p>Cuéntanos de tu negocio por WhatsApp. En 10 minutos tenemos lo que necesitamos para empezar.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Diseñamos tu web</h3>
+        <p>En 48 horas tendrás una web personalizada, lista para revisión. Hacemos todos los cambios que pidas.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Empiezas a recibir clientes</h3>
+        <p>Activamos tu web y empiezas a aparecer en búsquedas. Tú recibes las consultas, nosotros el trabajo técnico.</p>
+      </div>
+    </div>
+    <a href="https://wa.me/56912345678?text=Hola,%20quiero%20más%20clientes%20para%20mi%20negocio" class="btn-primary" style="margin-top:3rem;display:inline-flex;">Empezar ahora →</a>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="container">
+    <div style="text-align:center;" class="fade-in">
+      <div class="section-tag">Historias reales</div>
+      <h2>Negocios que ya están <span style="color:var(--neon)">creciendo</span></h2>
+      <p class="section-sub" style="margin:0 auto;">No te cuentes lo que nosotros decimos. Escucha a negocios como el tuyo.</p>
+    </div>
+    <div class="testimonios-grid">
+      <div class="testimony fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Antes dependía solo del boca a boca. Ahora <strong>me escriben 3 o 4 personas nuevas cada semana</strong> que me encontraron en Google. Literalmente cambió mi negocio."</p>
+        <div class="author">
+          <div class="avatar">CM</div>
+          <div class="author-info">
+            <strong>Camila M.</strong>
+            <span>Nail Studio · Santiago</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimony fade-in fade-in-delay-1">
+        <div class="stars">★★★★★</div>
+        <p>"Lo que más me sorprendió fue la velocidad. En dos días ya tenía mi web online y <strong>la primera semana conseguí 6 clientes nuevos</strong> que ni sabían que existía."</p>
+        <div class="author">
+          <div class="avatar">RG</div>
+          <div class="author-info">
+            <strong>Rodrigo G.</strong>
+            <span>Barbería · Valparaíso</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimony fade-in fade-in-delay-2">
+        <div class="stars">★★★★★</div>
+        <p>"Tenía miedo de que fuera complicado pero fue facilísimo. Ellos hicieron todo. Yo solo revisé y aprobé. <strong>Ya recuperé la inversión el primer mes</strong>."</p>
+        <div class="author">
+          <div class="avatar">AP</div>
+          <div class="author-info">
+            <strong>Ana P.</strong>
+            <span>Tienda de ropa · Viña del Mar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCIA -->
+<section id="urgencia">
+  <div class="urgencia-box fade-in">
+    <div class="urgencia-tag">⚠ Cupos limitados este mes</div>
+    <h2>Solo trabajamos con <span style="color:#ff6b4a">5 negocios</span> por mes</h2>
+    <p>Para garantizar calidad y atención personalizada, tenemos un límite estricto. Este mes quedan muy pocos lugares.</p>
+    <div class="cupos-bar">
+      <div class="cupo taken"></div>
+      <div class="cupo taken"></div>
+      <div class="cupo free"></div>
+      <div class="cupo free"></div>
+      <div class="cupo free" style="opacity:0.3"></div>
+    </div>
+    <p class="cupos-label">Cupos tomados: 2 de 5 · <span>Quedan 3 disponibles</span></p>
+    <a href="https://wa.me/56912345678?text=Hola,%20quiero%20asegurar%20mi%20cupo%20para%20este%20mes" class="btn-primary" style="display:inline-flex;justify-content:center;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Asegurar mi cupo ahora
+    </a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="container">
+    <div class="section-tag" style="display:block;text-align:center;">Empieza hoy</div>
+    <h2 class="fade-in">Deja de perder clientes.<br><span style="color:var(--neon)">Empieza a conseguirlos.</span></h2>
+    <p class="fade-in fade-in-delay-1">Un solo mensaje separa tu negocio de tener más clientes. Sin riesgos, sin compromisos. Solo resultados.</p>
+    <div class="cta-group fade-in fade-in-delay-2">
+      <a href="https://wa.me/56912345678?text=Hola,%20quiero%20más%20clientes%20para%20mi%20negocio%20y%20me%20interesa%20saber%20más" class="btn-wa">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escríbeme ahora por WhatsApp
+      </a>
+      <p class="cta-note">Respuesta en menos de 1 hora · Sin compromiso</p>
+      <div class="guarantee">✓ Si no quedas satisfecho, te devolvemos el dinero</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2025 <span>WebLocalPro</span> · Diseño web para negocios locales · Hecho con ♥ en Chile</p>
+  </div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/56912345678?text=Hola,%20quiero%20más%20clientes%20para%20mi%20negocio" class="float-wa">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Hablar ahora</span>
+</a>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+let lastScroll = 0;
+const floatWa = document.querySelector('.float-wa');
+window.addEventListener('scroll', () => {
+  const curr = window.scrollY;
+  if (curr > 400) {
+    floatWa.style.opacity = '1';
+    floatWa.style.pointerEvents = 'auto';
+  } else {
+    floatWa.style.opacity = '0.6';
+  }
+  lastScroll = curr;
+});
+</script>
+</body>
+</html>
